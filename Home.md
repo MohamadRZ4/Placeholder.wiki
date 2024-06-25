@@ -14,7 +14,7 @@ The Placeholder Plugin enhances your server's functionality by allowing you to c
 
 ## Installation
 
-1. Download the latest release from the [releases page](https://github.com/<your-username>/<your-repo>/releases).
+1. Download the latest release from the [releases page](https://github.com/MohamadRZ4/Placeholder/releases).
 2. Place the `Placeholder` folder into your PocketMine-MP `plugins` directory.
 3. Restart your server to load the plugin.
 
@@ -49,7 +49,7 @@ scoreboard_lines:
 
 ## API Documentation
 
-For detailed API usage and available methods, refer to the [API Documentation](https://github.com/<your-username>/<your-repo>/wiki).
+For detailed API usage and available methods, refer to the [API Documentation](https://github.com/MohamadRZ4/Placeholder/wiki).
 
 ## Compatibility
 
@@ -66,4 +66,4 @@ Contributions are welcome! Please fork the repository and submit a pull request 
 
 ## Support
 
-For any questions or issues, please open an [issue](https://github.com/<your-username>/<your-repo>/issues) here on GitHub.
+For any questions or issues, please open an [issue](https://github.com/MohamadRZ4/Placeholder/issues) here on GitHub.
