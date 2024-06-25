@@ -47,6 +47,34 @@ scoreboard_lines:
   - "%EXAMPLE%"
 ```
 
+### Using PlaceholderAPI Methods
+
+#### `replace` Method
+
+The `replace` method allows you to replace placeholders within a given string:
+
+```php
+use MohamadRZ\Placeholder\PlaceholderAPI;
+use pocketmine\Player;
+
+$player = $event->getPlayer();
+$message = "Welcome, %NAME%! You are in world %WORLD% at coordinates (%X%, %Y%, %Z%).";
+$replacedMessage = PlaceholderAPI::replace($message, $player);
+$player->sendMessage($replacedMessage);
+```
+
+#### `get` Method
+
+The `get` method retrieves the value of a specific placeholder:
+
+```php
+use MohamadRZ\Placeholder\PlaceholderAPI;
+
+$player = $event->getPlayer();
+$worldName = PlaceholderAPI::get("WORLD", ["player" => $player]);
+$player->sendMessage("You are currently in world: " . $worldName);
+```
+
 ## API Documentation
 
 For detailed API usage and available methods, refer to the [API Documentation](https://github.com/MohamadRZ4/Placeholder/wiki).
