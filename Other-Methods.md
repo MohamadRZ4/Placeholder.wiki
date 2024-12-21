@@ -2,21 +2,21 @@
 In this section, we will explain the three important methods in the PlaceholderHandler class: get, exist, and unregister. These methods are used for managing and handling placeholders in your plugin.
 
 ## 1. get Method
-### Definition:
+### Definition
 
 ```php
 public function get(string $placeholder): ?string
 ```
 Purpose: The get method retrieves the value associated with a specific placeholder. If the placeholder exists in the $placeholders array, it will return the value of that placeholder. If the placeholder does not exist, it will return null.
 
-### Parameters:
+### Parameters
 
 - $placeholder: A string representing the placeholder key you want to retrieve. For example, if you want to get the value for %player_name%, you would pass the string "player_name".
-### Returns:
+### Returns
 
 - The value of the placeholder as a string if it exists.
 - null if the placeholder does not exist in the $placeholders array.
-### Example Usage:
+### Example Usage
 
 ```php
 $placeholderHandler = new PlaceholderHandler($configManager, $cacheManager);
@@ -26,21 +26,21 @@ $playerName = $placeholderHandler->get("player_name");
 echo $playerName; // Outputs the value of the placeholder if it exists
 ```
 ## 2. exist Method
-### Definition:
+### Definition
 
 ```php
 public function exist(string $placeholder): bool
 ```
 Purpose: The exist method checks whether a specific placeholder is present in the $placeholders array. It returns a boolean value: true if the placeholder exists, and false if it does not.
 
-### Parameters:
+### Parameters
 
 - $placeholder: A string representing the placeholder key you want to check. For example, "player_health".
-### Returns:
+### Returns
 
 - true if the placeholder exists in the $placeholders array.
 - false if the placeholder does not exist.
-### Example Usage:
+### Example Usage
 
 ```php
 $placeholderHandler = new PlaceholderHandler($configManager, $cacheManager);
@@ -53,20 +53,20 @@ if ($placeholderHandler->exist("player_name")) {
 }
 ```
 ### 3. unregister Method
-## Definition:
+## Definition
 
 ```php
 public function unregister(string $placeholder): void
 ```
 Purpose: The unregister method removes a placeholder from the $placeholders array. This is useful when you want to clear a specific placeholder that is no longer needed or should not be processed anymore.
 
-### Parameters:
+### Parameters
 
 - $placeholder: A string representing the placeholder key you want to unregister. For example, "player_ping".
-### Returns:
+### Returns
 
 - This method does not return any value (void).
-### Example Usage:
+### Example Usage
 
 ```php
 $placeholderHandler = new PlaceholderHandler($configManager, $cacheManager);
