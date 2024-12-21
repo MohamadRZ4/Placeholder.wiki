@@ -1,97 +1,112 @@
-# Welcome to Placeholder Plugin Wiki!
+# Adding a New Placeholder Expansion to PlaceholderAPI
+This guide will show you how to add custom placeholders to your own PocketMine-MP plugin using PlaceholderAPI. You can create your own expansions, register them, and handle placeholder requests based on different parameters. Follow the steps below to integrate new placeholders into your plugin.
 
-Welcome to the official wiki for the Placeholder Plugin. This wiki serves as a comprehensive guide to understanding and using the features provided by the Placeholder Plugin for PocketMine-MP servers.
+## Step 1: Create the Expansion Class
+To add a new placeholder, you need to create a new class that extends PlaceholderExpansion. This abstract class ensures that your expansion follows the required structure for identifying, authoring, versioning, and processing placeholder requests.
 
-## Overview
-
-The Placeholder Plugin enhances your server's functionality by allowing you to create and use dynamic placeholders. These placeholders can be integrated into various aspects of your server, such as the scoreboard, to display real-time player information.
-
-## Features
-
-- **Dynamic Placeholders:** Easily create custom placeholders using callbacks.
-- **Scoreboard Integration:** Seamlessly integrate placeholders into your scoreboard plugin for dynamic player information.
-- **Flexible Configuration:** Configure placeholders and their behavior directly through the `config.yml` file.
-
-## Installation
-
-1. Download the latest release from the [releases page](https://github.com/MohamadRZ4/Placeholder/releases).
-2. Place the `Placeholder` folder into your PocketMine-MP `plugins` directory.
-3. Restart your server to load the plugin.
-
-## Usage
-
-### Creating Custom Placeholders
-
-You can create custom placeholders by implementing the `PlaceholderProvider` interface:
+Here’s an example of how you can create a basic placeholder expansion class:
 
 ```php
-use MohamadRZ\Placeholder\PlaceholderManager;
+<?php
 
-class ExamplePlaceholder implements PlaceholderProvider {
-    
-    public function registerPlaceholders(): void {
-        PlaceholderManager::addPlaceholder("EXAMPLE", function($player) {
-            // Replace with your custom logic to return a string value
-            return "Example Placeholder Value";
-        });
+namespace YourNamespace\expansion;
+
+use pocketmine\player\Player;
+use MohamadRZ4\Placeholder\expansion\PlaceholderExpansion;
+
+class CustomExpansion extends PlaceholderExpansion
+{
+    public function getIdentifier(): string
+    {
+        return "custom"; // Unique identifier for your expansion
     }
-}
-```
 
-### Using Placeholders in Scoreboard
+    public function getAuthor(): string
+    {
+        return "YourName"; // Your name or the author of the expansion
+    }
 
-Integrate placeholders into your [scoreboard](https://github.com/MohamadRZ4/Scoreboard) configuration (`config.yml`):
+    public function getVersion(): string
+    {
+        return "1.0.0"; // Version of your expansion
+    }
 
-```yaml
-scoreboard_lines:
-  - "%EXAMPLE%"
-```
+    public function onPlaceholderRequest(?Player $player, string $params): ?string
+    {
+        // Define your placeholder logic here
+        switch ($params) {
+            case "custom_placeholder":
+                return "This is a custom placeholder!";
+            // Add more cases for other placeholders
+            default:
+                return null;
+        }
+    }
+}```
+### Explanation of the Code:
+getIdentifier(): Returns a unique identifier for your placeholder expansion (e.g., "custom").
+getAuthor(): Returns the name of the author of this expansion.
+getVersion(): Specifies the version of the expansion.
+onPlaceholderRequest(): This method handles the placeholder request logic. Based on the $params (the placeholder request), it returns the appropriate data. In the example, if a player requests the custom_placeholder, it returns the string "This is a custom placeholder!".
+## Step 2: Register Your Expansion
+After creating your expansion class, you need to register it within your plugin so that PlaceholderAPI knows about it.
 
-### Using PlaceholderAPI Methods
-
-#### `replace` Method
-
-The `replace` method allows you to replace placeholders within a given string:
+In your plugin's onEnable() method, add the following code to register the expansion:
 
 ```php
-use MohamadRZ\Placeholder\PlaceholderAPI;
-use pocketmine\Player;
+<?php
 
-$player = $event->getPlayer();
-$message = "Welcome, %NAME%! You are in world %WORLD% at coordinates (%X%, %Y%, %Z%).";
-$replacedMessage = PlaceholderAPI::replace($message, $player);
-$player->sendMessage($replacedMessage);
-```
+namespace YourNamespace;
 
-#### `get` Method
+use pocketmine\plugin\PluginBase;
+use MohamadRZ4\Placeholder\expansion\PlaceholderAPI;
+use YourNamespace\expansion\CustomExpansion;
 
-The `get` method retrieves the value of a specific placeholder:
+class YourPlugin extends PluginBase
+{
+    public function onEnable(): void
+    {
+        // Register your custom expansion
+        PlaceholderAPI::getInstance()->registerExpansion(new CustomExpansion());
+    }
+}```
+In this example, CustomExpansion is the class you created earlier, and it’s being registered using PlaceholderAPI::getInstance()->registerExpansion().
+
+## Step 3: Using Your Placeholders
+Once you’ve registered your expansion, you can start using your custom placeholders in messages, commands, or any part of your plugin. For example, if your placeholder is custom_placeholder, you can use it as follows:
 
 ```php
-use MohamadRZ\Placeholder\PlaceholderAPI;
-
-$player = $event->getPlayer();
-$worldName = PlaceholderAPI::get("WORLD", ["player" => $player]);
-$player->sendMessage("You are currently in world: " . $worldName);
+$text = "%online_players%/%max_players%";
+$processedText = PlaceholderAPI::getInstance()->processPlaceholders($player, $text);
+$this->getLogger()->info(processedText); // Output: 5/100 (Example output)
 ```
+In this example, the placeholder %custom_placeholder% will be replaced with the text "This is a custom placeholder!" when processed.
 
-## API Documentation
+## Step 4: Handling Multiple Placeholders
+You can create multiple custom placeholders in a single expansion class by adding more case statements in the onPlaceholderRequest() method. For example:
 
-For detailed API usage and available methods, refer to the [API Documentation](https://github.com/MohamadRZ4/Placeholder/wiki).
+```php
+public function onPlaceholderRequest(?Player $player, string $params): ?string
+{
+    switch ($params) {
+        case "player_name":
+            return $player ? $player->getName() : null;
+        case "player_health":
+            return $player ? (string)$player->getHealth() : null;
+        case "random_number":
+            return (string)mt_rand(1, 100); // Random number placeholder
+        default:
+            return null;
+    }
+}```
+This way, you can manage multiple placeholders in one class, allowing you to easily create a complex set of placeholders.
 
-## Compatibility
+## Step 5: Testing Your Placeholders
+To test your custom placeholders, you can log messages to the console or show them to players in the game to ensure that they are being replaced correctly. For example:
 
-- **PocketMine-MP Version:** 1.14 and above
-- **API Version:** 3.0.0 and above
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
-
-## Contributing
-
-Contributions are welcome! Please fork the repository and submit a pull request with your changes.
-
-## Support
-
-For any questions or issues, please open an [issue](https://github.com/MohamadRZ4/Placeholder/issues) here on GitHub.
+```php
+Copy code
+$processedText = PlaceholderAPI::getInstance()->processPlaceholders($player, "%player_name%");
+$this->getLogger()->info("Player name: " . $processedText); // Should output the player's name```
+# Conclusion
+By following these steps, you can easily add custom placeholders to your PocketMine-MP plugin using PlaceholderAPI. This allows you to create dynamic content for your server and improve the player experience. If you want to add more complex functionality or need advanced features, you can extend the PlaceholderExpansion class further.
