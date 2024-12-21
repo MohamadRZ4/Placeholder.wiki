@@ -42,7 +42,8 @@ class CustomExpansion extends PlaceholderExpansion
                 return null;
         }
     }
-}```
+}
+```
 ### Explanation of the Code:
 getIdentifier(): Returns a unique identifier for your placeholder expansion (e.g., "custom").
 getAuthor(): Returns the name of the author of this expansion.
@@ -69,7 +70,8 @@ class YourPlugin extends PluginBase
         // Register your custom expansion
         PlaceholderAPI::getInstance()->registerExpansion(new CustomExpansion());
     }
-}```
+}
+```
 In this example, CustomExpansion is the class you created earlier, and it’s being registered using PlaceholderAPI::getInstance()->registerExpansion().
 
 ## Step 3: Using Your Placeholders
@@ -98,7 +100,8 @@ public function onPlaceholderRequest(?Player $player, string $params): ?string
         default:
             return null;
     }
-}```
+}
+```
 This way, you can manage multiple placeholders in one class, allowing you to easily create a complex set of placeholders.
 
 ## Step 5: Testing Your Placeholders
@@ -107,6 +110,7 @@ To test your custom placeholders, you can log messages to the console or show th
 ```php
 Copy code
 $processedText = PlaceholderAPI::getInstance()->processPlaceholders($player, "%player_name%");
-$this->getLogger()->info("Player name: " . $processedText); // Should output the player's name```
+$this->getLogger()->info("Player name: " . $processedText); // Should output the player's name
+```
 # Conclusion
 By following these steps, you can easily add custom placeholders to your PocketMine-MP plugin using PlaceholderAPI. This allows you to create dynamic content for your server and improve the player experience. If you want to add more complex functionality or need advanced features, you can extend the PlaceholderExpansion class further.
