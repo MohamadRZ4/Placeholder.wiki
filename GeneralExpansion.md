@@ -20,11 +20,11 @@ In this section, we'll create a documentation for the placeholders included in t
 
 #### 4. **%server_version%**
 - **Description:** Returns the version of the Minecraft server.
-- **Example:** If the server is running on version `1.18.2`, this placeholder will return `1.18.2`.
+- **Example:** If the server is running on version `1.20`, this placeholder will return `1.20`.
 
 #### 5. **%server_ip%**
 - **Description:** Returns the IP address of the server.
-- **Example:** If the server's IP address is `192.168.1.1`, this placeholder will return `192.168.1.1`.
+- **Example:** If the server's IP address is `127.0.0.1`, this placeholder will return `127.0.0.1`.
 
 #### 6. **%server_port%**
 - **Description:** Returns the port number that the server is running on.
@@ -44,7 +44,7 @@ In this section, we'll create a documentation for the placeholders included in t
 
 #### 10. **%player_ip%**
 - **Description:** Returns the player's IP address.
-- **Example:** If the player’s IP address is `192.168.1.100`, this placeholder will return `192.168.1.100`.
+- **Example:** If the player’s IP address is `127.0.0.1`, this placeholder will return `127.0.0.1`.
 
 #### 11. **%player_health%**
 - **Description:** Returns the player's current health.
