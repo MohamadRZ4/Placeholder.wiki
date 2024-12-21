@@ -80,7 +80,7 @@ if (!$placeholderHandler->exist("player_health")) {
 }
 ```
 # Summary
-get(): Retrieves the value of a placeholder if it exists.
-exist(): Checks whether a placeholder exists in the list.
-unregister(): Removes a placeholder from the list.
+- get(): Retrieves the value of a placeholder if it exists.
+- exist(): Checks whether a placeholder exists in the list.
+- unregister(): Removes a placeholder from the list.
 These methods provide a simple and effective way to manage the placeholders used in your plugin. By using them, you can retrieve, check, and remove placeholders as needed, which helps keep the system flexible and dynamic.
