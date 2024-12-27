@@ -79,6 +79,34 @@ if (!$placeholderHandler->exist("player_health")) {
     echo "Placeholder was successfully unregistered.";
 }
 ```
+
+## 1. getPluginAuthor Method
+This method returns the author of the plugin.
+
+```php
+public function getPluginAuthor(): string
+{
+    return "MohamadRZ4"; // Replace with your actual plugin author name
+}
+```
+## 2. getPluginVersion Method
+This method retrieves the version of the plugin.
+
+```php
+public function getPluginVersion(): string
+{
+    return "1.0.0"; // Replace with the actual version of your plugin
+}
+```
+## 3. getPluginName Method
+This method returns the name of the plugin.
+
+```php
+public function getPluginName(): string
+{
+    return "PlaceholderAPI"; // Replace with your plugin's name
+}
+```
 # Summary
 - get(): Retrieves the value of a placeholder if it exists.
 - exist(): Checks whether a placeholder exists in the list.
